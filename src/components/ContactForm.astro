@@ -2,11 +2,18 @@
 	<span class="eyebrow">A note to the local desk</span>
 	<h2 id="contact-title">Ask us anything.</h2>
 	<p>Planning a heritage walk or have a local tip to share? Leave a note below.</p>
-	<form class="contact-form" id="contact-form">
+	<form class="contact-form" id="contact-form" action="/api/contact" method="POST">
 		<div class="form-grid">
 			<div class="form-field">
 				<label for="visitor-name">Your name</label>
-				<input id="visitor-name" name="name" autocomplete="name" placeholder="How should we address you?" required />
+				<input
+					id="visitor-name"
+					name="name"
+					autocomplete="name"
+					placeholder="How should we address you?"
+					required
+					maxlength="100"
+				/>
 			</div>
 			<div class="form-field">
 				<label for="visitor-email">Email address</label>
@@ -35,30 +42,71 @@
 					id="visitor-message"
 					name="message"
 					minlength="10"
-					maxlength="1200"
+					maxlength="2000"
 					placeholder="Tell us what you are planning..."
 					required></textarea>
 			</div>
 		</div>
+		<div class="hidden" aria-hidden="true">
+			<label for="visitor-website">Leave this field empty</label>
+			<input
+				id="visitor-website"
+				type="text"
+				name="website"
+				tabindex="-1"
+				autocomplete="off"
+			/>
+		</div>
 		<div class="form-foot">
-			<small>This sample form is for the examination demo and does not send or store messages.</small>
+			<small>Your message will be sent to the Silay visitor desk.</small>
 			<button class="button" type="submit">Send an inquiry <span class="button-arrow" aria-hidden="true">→</span></button>
 		</div>
-		<p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+		<p class="form-status" id="contact-status" role="status" aria-live="polite" hidden></p>
 	</form>
 </section>
 
 <script>
-	const contactForm = document.querySelector<HTMLFormElement>("#contact-form");
-	const formStatus = document.querySelector<HTMLElement>("#form-status");
+	const form = document.querySelector<HTMLFormElement>("#contact-form");
+	const status = document.querySelector<HTMLParagraphElement>("#contact-status");
 
-	contactForm?.addEventListener("submit", (event) => {
-		event.preventDefault();
-		if (!contactForm.reportValidity()) return;
-		if (formStatus) {
-			formStatus.textContent =
-				"Thanks for trying the demo. This form is not connected to the tourism office and your message was not sent.";
-		}
-		contactForm.reset();
-	});
+	if (form && status) {
+		const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+		form.addEventListener("submit", async (event) => {
+			event.preventDefault();
+			if (!submitButton) return;
+
+			status.hidden = false;
+			status.dataset.state = "pending";
+			status.textContent = "Sending your inquiry...";
+			submitButton.disabled = true;
+			form.setAttribute("aria-busy", "true");
+
+			try {
+				const response = await fetch(form.action, {
+					method: form.method,
+					body: new FormData(form),
+					headers: { Accept: "application/json" },
+				});
+				const result = await response.json();
+
+				if (!response.ok) {
+					status.dataset.state = "error";
+					status.textContent = result.message || "We couldn't send your message. Please try again.";
+					return;
+				}
+
+				status.dataset.state = "success";
+				status.textContent = result.message || "Thank you! Your inquiry has been sent.";
+				form.reset();
+			} catch (error) {
+				console.error("Could not submit visitor inquiry", error);
+				status.dataset.state = "error";
+				status.textContent = "We couldn't reach the email service. Please try again.";
+			} finally {
+				submitButton.disabled = false;
+				form.removeAttribute("aria-busy");
+			}
+		});
+	}
 </script>

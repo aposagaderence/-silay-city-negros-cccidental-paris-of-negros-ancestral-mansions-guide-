@@ -16,7 +16,7 @@ npm run dev
 - `/` — destination introduction and featured heritage
 - `/landmarks` — six heritage places and attractions
 - `/festivals` — annual celebrations and visitor etiquette
-- `/visit` — practical visitor information and a demo inquiry form
+- `/visit` — practical visitor information and the visitor inquiry form
 
 ## Built with
 
@@ -27,7 +27,17 @@ npm run dev
 
 ## Content and form notes
 
-Structured destination content lives in `src/data/`. Attraction hours, event dates and transport schedules can change; confirm details with official local sources before travelling. The form on `/visit` demonstrates accessible client-side form layout and validation only: it does not transmit or store submissions.
+Structured destination content lives in `src/data/`. Attraction hours, event dates and transport schedules can change; confirm details with official local sources before travelling. The form on `/visit` posts to a server-side Resend contact route, validates submissions, includes a honeypot, and redirects to a thank-you or error page. The visitor's email is used as the reply-to address; the message is delivered to `CONTACT_TO_EMAIL`.
+
+To receive inquiries in Gmail:
+
+1. Copy `.env.example` to `.env` for local development.
+2. Set `RESEND_API_KEY` to a real API key from [Resend](https://resend.com/api-keys) (it starts with `re_`; this is not your email address).
+3. Set `CONTACT_TO_EMAIL` to the Gmail or Google Workspace inbox where inquiries should arrive.
+4. In Resend, verify the recipient address. The default `onboarding@resend.dev` sender can only deliver to the Resend account's verified recipient. To send to a different Gmail inbox, verify a domain in Resend and set `CONTACT_FROM_EMAIL` to an address on that domain (for example, `Silay Visitor Guide <inquiries@your-domain.com>`).
+5. For the live site, add these values under the Vercel project's environment variables and redeploy. Local `.env` values do not configure the deployed site.
+
+The sample API key in `.env.example` is not usable. Never expose the API key in client-side code or commit it.
 
 Photographs are illustrative remote image references, not verified documentation of the named Silay sites. Replace them with locally verified, licensed destination photography before presenting the guide as an official resource.
 

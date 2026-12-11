@@ -1151,6 +1151,14 @@ img {
 	font-size: 11px;
 }
 
+.form-status[data-state="pending"] {
+	color: var(--muted);
+}
+
+.form-status[data-state="error"] {
+	color: var(--accent-deep);
+}
+
 .site-footer {
 	padding-block: 38px;
 	border-top: 1px solid var(--line);
