@@ -1,0 +1,29 @@
+---
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	title?: string;
+	intro?: string;
+	tone?: "plain" | "surface";
+}
+
+const { id, eyebrow, title, intro, tone = "plain" } = Astro.props;
+---
+
+<section id={id} class:list={["section", tone === "surface" && "section-surface"]}>
+	<div class="container">
+		{
+			(eyebrow || title || intro) && (
+				<div class="section-heading">
+					<div class="section-heading-copy">
+						{eyebrow && <span class="eyebrow">{eyebrow}</span>}
+						{title && <h2 class="section-title" set:html={title} />}
+						{intro && <p class="section-intro">{intro}</p>}
+					</div>
+					<slot name="action" />
+				</div>
+			)
+		}
+		<slot />
+	</div>
+</section>

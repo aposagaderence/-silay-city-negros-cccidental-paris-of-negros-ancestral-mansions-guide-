@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+import Section from "../components/Section.astro";
+import { landmarks } from "../data/landmarks.js";
+---
+
+<BaseLayout
+	title="Heritage & Landmarks — Silay, Slowly"
+	description="Explore the ancestral homes, landmarks and cultural streets of Silay City, Negros Occidental."
+>
+	<PageHeader
+		eyebrow="Heritage & landmarks"
+		title="The city is<br /><em>the collection.</em>"
+		description="From gracious ancestral homes to the streets that connect them, discover the places that keep Silay's stories close."
+	/>
+	<Section
+		eyebrow="A walking collection"
+		title="Six ways into <em>Silay.</em>"
+		intro="Some homes welcome visitors as museums; others are places of worship or lived-in neighborhoods. Check opening arrangements before you go, and always ask before photographing residents or private property."
+	>
+		<div class="catalog-grid grid">
+			{landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+		</div>
+		<aside class="catalog-note">
+			<span aria-hidden="true">✳</span>
+			<span><strong>Good to know:</strong> Museum hours and entrance arrangements can change. Check with each site or the local tourism desk before setting out.</span>
+		</aside>
+	</Section>
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+interface Props {
+	landmark: {
+		number: string;
+		name: string;
+		category: string;
+		year: string;
+		description: string;
+		image: string;
+		imageAlt: string;
+	};
+}
+
+const { landmark } = Astro.props;
+---
+
+<article class="landmark-card reveal">
+	<div class="card-image">
+		<img src={landmark.image} alt={landmark.imageAlt} loading="lazy" />
+		<span class="card-number">{landmark.number}</span>
+	</div>
+	<div class="card-content">
+		<span class="card-meta">{landmark.category}</span>
+		<h3 class="card-title">{landmark.name}</h3>
+		<p class="card-description">{landmark.description}</p>
+		<div class="card-footer">
+			<strong>Silay City</strong>
+			<span>{landmark.year}</span>
+		</div>
+	</div>
+</article>

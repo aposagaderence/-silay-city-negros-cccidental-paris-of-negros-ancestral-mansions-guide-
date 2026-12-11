@@ -1,0 +1,64 @@
+<section class="visit-panel" id="visitor-feedback" aria-labelledby="contact-title">
+	<span class="eyebrow">A note to the local desk</span>
+	<h2 id="contact-title">Ask us anything.</h2>
+	<p>Planning a heritage walk or have a local tip to share? Leave a note below.</p>
+	<form class="contact-form" id="contact-form">
+		<div class="form-grid">
+			<div class="form-field">
+				<label for="visitor-name">Your name</label>
+				<input id="visitor-name" name="name" autocomplete="name" placeholder="How should we address you?" required />
+			</div>
+			<div class="form-field">
+				<label for="visitor-email">Email address</label>
+				<input
+					id="visitor-email"
+					name="email"
+					type="email"
+					autocomplete="email"
+					placeholder="you@example.com"
+					required
+				/>
+			</div>
+			<div class="form-field form-field-full">
+				<label for="visitor-topic">What can we help with?</label>
+				<select id="visitor-topic" name="topic" required>
+					<option value="" disabled selected>Select a topic</option>
+					<option value="heritage">Heritage houses & visiting hours</option>
+					<option value="festivals">Festivals & cultural calendar</option>
+					<option value="getting-here">Getting around Silay</option>
+					<option value="other">Something else</option>
+				</select>
+			</div>
+			<div class="form-field form-field-full">
+				<label for="visitor-message">Your message</label>
+				<textarea
+					id="visitor-message"
+					name="message"
+					minlength="10"
+					maxlength="1200"
+					placeholder="Tell us what you are planning..."
+					required></textarea>
+			</div>
+		</div>
+		<div class="form-foot">
+			<small>This sample form is for the examination demo and does not send or store messages.</small>
+			<button class="button" type="submit">Send an inquiry <span class="button-arrow" aria-hidden="true">→</span></button>
+		</div>
+		<p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+	</form>
+</section>
+
+<script>
+	const contactForm = document.querySelector<HTMLFormElement>("#contact-form");
+	const formStatus = document.querySelector<HTMLElement>("#form-status");
+
+	contactForm?.addEventListener("submit", (event) => {
+		event.preventDefault();
+		if (!contactForm.reportValidity()) return;
+		if (formStatus) {
+			formStatus.textContent =
+				"Thanks for trying the demo. This form is not connected to the tourism office and your message was not sent.";
+		}
+		contactForm.reset();
+	});
+</script>

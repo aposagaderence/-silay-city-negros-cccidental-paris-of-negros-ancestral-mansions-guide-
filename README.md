@@ -1,43 +1,41 @@
-# Astro Starter Kit: Minimal
+# Silay, Slowly
+
+A multi-page cultural heritage and visitor guide to Silay City, Negros Occidental — a visitor-oriented project, not a commercial website.
+
+## Run locally
+
+Requires Node.js 22.23.4 or newer.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Routes
 
-## 🚀 Project Structure
+- `/` — destination introduction and featured heritage
+- `/landmarks` — six heritage places and attractions
+- `/festivals` — annual celebrations and visitor etiquette
+- `/visit` — practical visitor information and a demo inquiry form
 
-Inside of your Astro project, you'll see the following folders and files:
+## Built with
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+- Astro static site generation
+- Tailwind CSS v4 through its Vite plugin, with project design tokens in `src/styles/global.css`
+- GSAP and ScrollTrigger for reduced-motion-aware page and scroll reveals
+- A persistent light/dark theme preference and responsive navigation
+
+## Content and form notes
+
+Structured destination content lives in `src/data/`. Attraction hours, event dates and transport schedules can change; confirm details with official local sources before travelling. The form on `/visit` demonstrates accessible client-side form layout and validation only: it does not transmit or store submissions.
+
+Photographs are illustrative remote image references, not verified documentation of the named Silay sites. Replace them with locally verified, licensed destination photography before presenting the guide as an official resource.
+
+## Build and deploy
+
+```sh
+npm run build
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The site is configured as a static Astro build and can be deployed to Vercel by importing the repository. The default Astro build command and `dist` output directory are suitable for Vercel's static hosting.

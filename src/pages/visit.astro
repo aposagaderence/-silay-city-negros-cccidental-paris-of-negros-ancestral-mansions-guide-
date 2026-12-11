@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import ContactForm from "../components/ContactForm.astro";
+---
+
+<BaseLayout
+	title="Visitor Guide — Silay, Slowly"
+	description="Plan a visit to Silay City with practical information on arriving, getting around and finding local visitor help."
+>
+	<PageHeader
+		eyebrow="Visitor guide & tourism desk"
+		title="Make your way<br /><em>to Silay.</em>"
+		description="A few practical notes for a slower, more thoughtful visit to Negros Occidental's heritage city."
+	/>
+	<Section
+		eyebrow="Before you go"
+		title="The useful <em>details.</em>"
+		intro="A little planning makes it easier to spend your time where it matters: with the places, people and stories that brought you here."
+	>
+		<div class="guide-grid">
+			<div>
+				<div class="guide-list">
+					<article class="guide-item">
+						<span class="guide-icon" aria-hidden="true">↗</span>
+						<div>
+							<h3>Getting here</h3>
+							<p>Arrive via Bacolod–Silay International Airport, located in Silay City. From Bacolod, intercity buses and local transport connect to Silay; confirm current routes and schedules before travelling.</p>
+						</div>
+					</article>
+					<article class="guide-item">
+						<span class="guide-icon" aria-hidden="true">◷</span>
+						<div>
+							<h3>Best time to visit</h3>
+							<p>November brings the Cinco de Noviembre commemoration; June is Kansilay Festival season. The drier months are generally more comfortable for walking. Festival dates and weather vary.</p>
+						</div>
+					</article>
+					<article class="guide-item">
+						<span class="guide-icon" aria-hidden="true">⌖</span>
+						<div>
+							<h3>Getting around</h3>
+							<p>Explore the compact city center on foot, and use local tricycles or other licensed transport for longer hops. Agree on the fare before setting off.</p>
+						</div>
+					</article>
+					<article class="guide-item">
+						<span class="guide-icon" aria-hidden="true">✳</span>
+						<div>
+							<h3>Local tourism desk</h3>
+							<p>Silay City Tourism Office, at the City Hall complex. Typical government office hours are weekdays, 8:00 a.m.–5:00 p.m.; call ahead or check official city channels for current details and holiday closures.</p>
+						</div>
+					</article>
+				</div>
+				<p class="guide-note">
+					Travel details are a helpful starting point, not live service information. Confirm transport, attraction hours and office schedules with official local sources before departure.
+				</p>
+			</div>
+			<ContactForm />
+		</div>
+	</Section>
+</BaseLayout>

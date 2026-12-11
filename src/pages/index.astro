@@ -1,16 +1,91 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+import Section from "../components/Section.astro";
+import { landmarks } from "../data/landmarks.js";
+
+const featuredLandmarks = landmarks.slice(0, 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+	<div class="home-intro">
+		<section class="hero">
+			<div class="container hero-grid">
+				<div class="hero-copy">
+					<span class="eyebrow">Negros Occidental · Philippines</span>
+					<h1 class="display-title hero-title">Silay,<br /><em>slowly.</em></h1>
+					<p class="hero-description">
+						A living heritage city of ancestral homes, generous stories and festivals that bring the whole town together.
+					</p>
+					<div class="hero-actions flex flex-wrap">
+						<a class="button inline-flex items-center gap-3" href="/landmarks">Walk through history <span class="button-arrow" aria-hidden="true">→</span></a>
+						<a class="button button-outline inline-flex items-center" href="/visit">Plan your visit</a>
+					</div>
+					<p class="hero-note">A little guide to the Paris of Negros</p>
+				</div>
+				<div class="hero-art" aria-label="An architectural detail evoking Silay's heritage homes">
+					<div class="hero-photo" role="img" aria-label="Architectural detail, a visual introduction to the heritage of Silay">
+						<div class="hero-photo-label">
+							<span>A city with stories in every doorway</span>
+							<strong>Silay City</strong>
+						</div>
+					</div>
+					<div class="hero-stamp" aria-hidden="true">
+						<span>Negros</span>
+						<strong>04°</strong>
+						<span>north</span>
+					</div>
+					<span class="hero-index">10°48′ N · 122°58′ E</span>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	<Section eyebrow="A place worth lingering in" title="The art of <em>staying awhile.</em>" tone="surface">
+		<div class="overview-grid">
+			<div class="overview-mark">
+				<img src="/images/silay-overview.png" alt="Fountain and historic Silay landmark at sunset" />
+			</div>
+			<div class="overview-copy">
+				<span class="eyebrow">Meet Silay</span>
+				<p>
+					On the northwestern coast of Negros Occidental, Silay City wears its history in capiz windows, carved
+					woodwork and the everyday rhythm of a close-knit community.
+				</p>
+				<p>
+					Known as the “Paris of Negros,” this is a place to look a little closer: step into a family home turned
+					museum, share a local merienda and let the stories of the sugar era meet the life of the city today.
+				</p>
+				<div class="stat-row" aria-label="A few reasons to visit">
+					<div class="stat"><strong>31</strong><span>Declared heritage houses</span></div>
+					<div class="stat"><strong>1898</strong><span>Stories still remembered</span></div>
+					<div class="stat"><strong>1</strong><span>City, many histories</span></div>
+				</div>
+			</div>
+		</div>
+	</Section>
+
+	<Section
+		id="highlights"
+		eyebrow="Begin with these"
+		title="A few beloved <em>landmarks.</em>"
+		intro="A first walk through Silay might start at these three storied places. Each one opens a different window onto the city's past."
+	>
+		<Fragment slot="action">
+			<a class="text-link" href="/landmarks">All heritage places <span aria-hidden="true">→</span></a>
+		</Fragment>
+		<div class="card-grid grid">
+			{featuredLandmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+		</div>
+	</Section>
+
+	<Section tone="surface">
+		<div class="explore-band reveal">
+			<div>
+				<span class="eyebrow">Let the calendar lead</span>
+				<h2>Come for the houses.<br />Stay for the stories.</h2>
+			</div>
+			<a class="button" href="/festivals">Find a festival <span class="button-arrow" aria-hidden="true">→</span></a>
+		</div>
+	</Section>
+</BaseLayout>

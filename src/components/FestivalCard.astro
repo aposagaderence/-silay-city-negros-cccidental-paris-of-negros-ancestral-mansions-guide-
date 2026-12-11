@@ -1,0 +1,27 @@
+---
+interface Props {
+	festival: {
+		number: string;
+		title: string;
+		date: string;
+		dateDetail: string;
+		category: string;
+		description: string;
+	};
+}
+
+const { festival } = Astro.props;
+---
+
+<article class="festival-card reveal">
+	<div class="festival-date" aria-label={`${festival.date}, ${festival.dateDetail}`}>
+		<strong>{festival.number}</strong>
+		<span>{festival.date}</span>
+	</div>
+	<div class="festival-copy">
+		<span class="card-meta">{festival.category}</span>
+		<h3>{festival.title}</h3>
+		<p>{festival.description}</p>
+		<span class="festival-tag">{festival.dateDetail}</span>
+	</div>
+</article>

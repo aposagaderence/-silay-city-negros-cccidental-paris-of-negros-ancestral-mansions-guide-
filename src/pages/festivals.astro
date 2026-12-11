@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import Section from "../components/Section.astro";
+import { festivals } from "../data/festivals.js";
+---
+
+<BaseLayout
+	title="Festivals & Cultural Calendar — Silay, Slowly"
+	description="Find Silay City's annual celebrations, cultural traditions and respectful visitor tips."
+>
+	<PageHeader
+		eyebrow="Festivals & cultural calendar"
+		title="The year, told<br /><em>in celebration.</em>"
+		description="Silay's traditions are made by the people who live them. Find a season to visit, then make room for the community's own rhythm."
+		image="/images/kansilay-festival.png"
+		imageAlt="Dancers performing in colorful costumes during the Kansilay Festival."
+	/>
+	<Section
+		eyebrow="Gather & remember"
+		title="Mark the <em>moments.</em>"
+		intro="Dates and public programs can shift from year to year. Use this as a starting point, then confirm the current schedule with the city or local organizers."
+	>
+		<div class="festival-grid grid">
+			{festivals.map((festival) => <FestivalCard festival={festival} />)}
+		</div>
+	</Section>
+	<Section
+		tone="surface"
+		eyebrow="Travel thoughtfully"
+		title="A good guest <em>leaves room.</em>"
+		intro="Festivals are celebrations first and visitor attractions second. A little care helps everyone enjoy them."
+	>
+		<div class="tips-grid">
+			<article class="tip reveal">
+				<span class="tip-number">01</span>
+				<h3>Ask before taking a portrait</h3>
+				<p>Request permission before photographing performers, worshippers or families, especially during sacred observances.</p>
+			</article>
+			<article class="tip reveal">
+				<span class="tip-number">02</span>
+				<h3>Dress for the occasion</h3>
+				<p>Choose modest clothing for church visits and follow any guidance from event organizers or local hosts.</p>
+			</article>
+			<article class="tip reveal">
+				<span class="tip-number">03</span>
+				<h3>Be patient, be present</h3>
+				<p>Expect road closures and busy public spaces. Follow steward instructions, carry water and leave no litter behind.</p>
+			</article>
+		</div>
+	</Section>
+</BaseLayout>
